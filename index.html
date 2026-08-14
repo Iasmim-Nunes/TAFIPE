@@ -21,9 +21,63 @@
   @keyframes fadeUp { 0%, 12% { opacity: 0; transform: translateY(10px); } 24%, 100% { opacity: 1; transform: translateY(0); } }
   @keyframes pulseDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
   @keyframes glowFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </helmet>
 <div style="max-width: 100%; overflow-x: hidden">
+
+  <sc-if value="{{ cameraOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 300; background: #000; display: flex; flex-direction: column; overflow: hidden">
+      <video ref="{{ videoRef }}" autoplay="" playsinline="" muted="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000"></video>
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.7) 100%); pointer-events: none"></div>
+
+      <div style="position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: max(16px, env(safe-area-inset-top)) 18px 14px">
+        <button type="button" onClick="{{ closeCamera }}" aria-label="Fechar câmera" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(11,11,15,0.55); backdrop-filter: blur(6px); color: #F8F8FA; font-size: 18px; line-height: 1; display: grid; place-items: center; cursor: pointer">✕</button>
+        <div style="display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(11,11,15,0.55); backdrop-filter: blur(6px); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #B8FF3D; white-space: nowrap">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #B8FF3D; animation: pulseDot 1.8s ease-in-out infinite; flex-shrink: 0"></span>{{ cameraStatusLabel }}
+        </div>
+        <div style="width: 40px; flex-shrink: 0"></div>
+      </div>
+
+      <sc-if value="{{ cameraActive }}" hint-placeholder-val="{{ false }}">
+        <div style="position: relative; z-index: 2; flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 24px; min-height: 0">
+          <div style="position: relative; width: min(340px, 82vw); aspect-ratio: 2.4 / 1; border-radius: 18px; overflow: hidden">
+            <span style="position: absolute; top: 0; left: 0; width: 30px; height: 30px; border-top: 4px solid #B8FF3D; border-left: 4px solid #B8FF3D; border-radius: 14px 0 0 0"></span>
+            <span style="position: absolute; top: 0; right: 0; width: 30px; height: 30px; border-top: 4px solid #B8FF3D; border-right: 4px solid #B8FF3D; border-radius: 0 14px 0 0"></span>
+            <span style="position: absolute; bottom: 0; left: 0; width: 30px; height: 30px; border-bottom: 4px solid #B8FF3D; border-left: 4px solid #B8FF3D; border-radius: 0 0 0 14px"></span>
+            <span style="position: absolute; bottom: 0; right: 0; width: 30px; height: 30px; border-bottom: 4px solid #B8FF3D; border-right: 4px solid #B8FF3D; border-radius: 0 0 14px 0"></span>
+            <span style="position: absolute; left: 6%; right: 6%; height: 2px; background: linear-gradient(90deg, transparent, #B8FF3D, transparent); box-shadow: 0 0 12px 2px rgba(184,255,61,0.6); animation: scanline 2.4s ease-in-out infinite"></span>
+          </div>
+        </div>
+
+        <div style="position: relative; z-index: 2; padding: 0 24px max(28px, env(safe-area-inset-bottom, 20px)) 24px; text-align: center; flex-shrink: 0">
+          <p style="margin: 0 0 20px; font-size: 15px; color: #F8F8FA; text-shadow: 0 1px 6px rgba(0,0,0,0.5)">Aponte a câmera para a placa do veículo</p>
+          <button type="button" aria-label="Capturar" style="width: 68px; height: 68px; border-radius: 50%; background: #B8FF3D; border: 4px solid rgba(255,255,255,0.35); cursor: pointer"></button>
+          <div style="margin-top: 16px">
+            <a href="#cta" onClick="{{ closeCamera }}" style="font-size: 14px; color: #A1A1AA; text-decoration: underline">Digitar a placa manualmente</a>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cameraShowLoading }}" hint-placeholder-val="{{ false }}">
+        <div style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 0 30px">
+          <div style="width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.18); border-top-color: #B8FF3D; animation: spin 0.9s linear infinite"></div>
+          <p style="margin: 0; font-size: 15px; color: #F8F8FA">Aguardando permissão da câmera…</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ cameraShowError }}" hint-placeholder-val="{{ false }}">
+        <div style="position: absolute; inset: 0; z-index: 3; background: #0B0B0F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 0 32px">
+          <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(253,186,116,0.14); display: grid; place-items: center; font-size: 26px">📷</div>
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #F8F8FA; max-width: 320px">{{ cameraMessage }}</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+            <button type="button" onClick="{{ retryCamera }}" style="background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 14px; border: none; font-family: inherit; cursor: pointer">Tentar novamente</button>
+            <button type="button" onClick="{{ closeCamera }}" style="color: #F8F8FA; font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.16); background: transparent; font-family: inherit; cursor: pointer">Fechar</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
 
   <nav style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,11,15,0.78); border-bottom: 1px solid rgba(255,255,255,0.08)">
     <div style="max-width: 1180px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 28px); display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); flex-wrap: wrap">
@@ -55,7 +109,7 @@
         <h1 style="margin: 22px 0 0; font-size: clamp(40px, 8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance">Viu um carro?<br /><span style="background: linear-gradient(100deg, #A855F7, #B8FF3D); -webkit-background-clip: text; background-clip: text; color: transparent">Aponte.</span></h1>
         <p style="margin: 24px 0 0; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.5; color: #A1A1AA; max-width: 470px; text-wrap: pretty">Descubra o valor FIPE em segundos usando a câmera do seu celular.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
-          <a href="#cta" style="display: inline-flex; align-items: center; gap: 10px; background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 16px; transition: transform .18s ease, box-shadow .18s ease" style-hover="transform: translateY(-2px); box-shadow: 0 0 34px rgba(184,255,61,0.4)">Consultar um carro</a>
+          <button type="button" onClick="{{ openCamera }}" style="display: inline-flex; align-items: center; gap: 10px; background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 16px; border: none; font-family: inherit; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease" style-hover="transform: translateY(-2px); box-shadow: 0 0 34px rgba(184,255,61,0.4)">📷 Consultar um carro</button>
           <a href="#como-funciona" style="display: inline-flex; align-items: center; gap: 10px; color: #F8F8FA; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14)" style-hover="border-color: rgba(255,255,255,0.34); color: #F8F8FA">Ver como funciona</a>
         </div>
         <div style="display: flex; gap: 30px; margin-top: 44px; font-size: 13px; color: #71717A; font-family: 'JetBrains Mono', monospace; flex-wrap: wrap">
@@ -289,7 +343,10 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;priceCountUp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;diffTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;neutro&quot;,&quot;alerta&quot;],&quot;default&quot;:&quot;alerta&quot;,&quot;tsType&quot;:&quot;'neutro' | 'alerta'&quot;,&quot;section&quot;:&quot;Compra inteligente&quot;}}">
 class Component extends DCLogic {
-  state = { openFaq: 0, price: 0, plate: '—', status: 'AGUARDANDO', started: false };
+  state = {
+    openFaq: 0, price: 0, plate: '—', status: 'AGUARDANDO', started: false,
+    cameraOpen: false, cameraStatus: 'idle', cameraMessage: '',
+  };
 
   componentDidMount() {
     this.io = new IntersectionObserver((entries) => {
@@ -302,6 +359,59 @@ class Component extends DCLogic {
     if (this.io) this.io.disconnect();
     if (this.raf) cancelAnimationFrame(this.raf);
     this.timers && this.timers.forEach(clearTimeout);
+    this.stopCameraStream();
+  }
+
+  openCamera() {
+    this.setState({ cameraOpen: true, cameraStatus: 'requesting', cameraMessage: '' });
+    this.requestCamera();
+  }
+
+  closeCamera() {
+    this.stopCameraStream();
+    this.setState({ cameraOpen: false, cameraStatus: 'idle', cameraMessage: '' });
+  }
+
+  stopCameraStream() {
+    if (this.cameraStream) {
+      this.cameraStream.getTracks().forEach((track) => track.stop());
+      this.cameraStream = null;
+    }
+    if (this.videoEl) this.videoEl.srcObject = null;
+  }
+
+  async requestCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      this.setState({
+        cameraStatus: 'unsupported',
+        cameraMessage: 'Este navegador não tem suporte ao acesso à câmera. Atualize o navegador ou tente em outro dispositivo.',
+      });
+      return;
+    }
+    this.setState({ cameraStatus: 'requesting', cameraMessage: '' });
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false,
+      });
+      this.cameraStream = stream;
+      if (this.videoEl) {
+        this.videoEl.srcObject = stream;
+        this.videoEl.play().catch(() => {});
+      }
+      this.setState({ cameraStatus: 'active' });
+    } catch (err) {
+      let message = 'Não foi possível acessar a câmera. Tente novamente.';
+      const name = err && err.name;
+      if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+        message = 'Permissão da câmera negada. Habilite o acesso à câmera nas configurações do navegador para consultar pela placa.';
+      } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+        message = 'Nenhuma câmera foi encontrada neste dispositivo.';
+      } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+        message = 'A câmera está sendo usada por outro aplicativo.';
+      }
+      this.setState({ cameraStatus: 'denied', cameraMessage: message });
+    }
   }
 
   runDemo() {
@@ -339,6 +449,13 @@ class Component extends DCLogic {
       toggle: () => this.setState((s) => ({ openFaq: s.openFaq === i ? -1 : i })),
     }));
     const fmt = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+    const cameraStatusLabels = {
+      idle: '',
+      requesting: 'SOLICITANDO ACESSO…',
+      active: 'APONTE PARA A PLACA',
+      denied: 'PERMISSÃO NECESSÁRIA',
+      unsupported: 'CÂMERA INDISPONÍVEL',
+    };
     return {
       faqs,
       demoRef: (el) => { this.demoEl = el; },
@@ -346,6 +463,19 @@ class Component extends DCLogic {
       demoPlate: this.state.plate,
       demoPrice: fmt(this.state.price),
       diffBadge: this.props.diffTone === 'alerta' ? 'Acima da referência FIPE' : 'Diferença em relação à FIPE',
+      cameraOpen: this.state.cameraOpen,
+      cameraActive: this.state.cameraStatus === 'active',
+      cameraShowLoading: this.state.cameraStatus === 'requesting',
+      cameraShowError: this.state.cameraStatus === 'denied' || this.state.cameraStatus === 'unsupported',
+      cameraStatusLabel: cameraStatusLabels[this.state.cameraStatus] || '',
+      cameraMessage: this.state.cameraMessage,
+      openCamera: () => this.openCamera(),
+      closeCamera: () => this.closeCamera(),
+      retryCamera: () => this.requestCamera(),
+      videoRef: (el) => {
+        this.videoEl = el;
+        if (el && this.cameraStream) el.srcObject = this.cameraStream;
+      },
     };
   }
 }
