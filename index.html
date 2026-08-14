@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0B0B0F; color: #F8F8FA; font-family: Manrope, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #B8FF3D; text-decoration: none; }
+  a:hover { color: #d3ff85; }
+  @keyframes scanline { 0% { top: 8%; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 92%; opacity: 0; } }
+  @keyframes fadeUp { 0%, 12% { opacity: 0; transform: translateY(10px); } 24%, 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes pulseDot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes glowFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+</style>
+</helmet>
+<div style="max-width: 100%; overflow-x: hidden">
+
+  <nav style="position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11,11,15,0.78); border-bottom: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 28px); display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, #7C3AED, #A855F7); display: grid; place-items: center">
+          <div style="width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid #0B0B0F; background: #B8FF3D"></div>
+        </div>
+        <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em">TAFIPE</span>
+      </div>
+      <div style="display: flex; gap: clamp(14px, 2vw, 28px); margin-left: 8px; font-size: 14.5px; color: #A1A1AA; font-weight: 500; flex-wrap: wrap">
+        <a href="#como-funciona" style="color: #A1A1AA" style-hover="color: #F8F8FA">Como funciona</a>
+        <a href="#recursos" style="color: #A1A1AA" style-hover="color: #F8F8FA">Recursos</a>
+        <a href="#publico" style="color: #A1A1AA" style-hover="color: #F8F8FA">Para quem é</a>
+        <a href="#faq" style="color: #A1A1AA" style-hover="color: #F8F8FA">FAQ</a>
+      </div>
+      <a href="#cta" style="margin-left: auto; background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 14.5px; padding: 11px 20px; border-radius: 14px" style-hover="background: #c9ff66; box-shadow: 0 0 24px rgba(184,255,61,0.35)">Baixar o app</a>
+    </div>
+  </nav>
+
+  <header style="position: relative; padding: clamp(56px, 8vw, 96px) clamp(16px, 4vw, 28px) clamp(64px, 9vw, 110px)">
+    <div style="position: absolute; inset: 0; background-image: url('uploads/tafipe_hero_animacao.gif'); background-size: cover; background-position: 72% center; background-repeat: no-repeat; pointer-events: none"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, #0B0B0F 4%, rgba(11,11,15,0.88) 32%, rgba(11,11,15,0.3) 60%, rgba(11,11,15,0) 80%), linear-gradient(180deg, rgba(11,11,15,0.55), rgba(11,11,15,0.1) 45%, rgba(11,11,15,0.75)); pointer-events: none"></div>
+    <div style="position: relative; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; align-items: center; min-height: min(600px, 78vh)">
+      <div>
+        <div style="display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(168,85,247,0.35); background: rgba(124,58,237,0.12); font-size: 13px; color: #d8c8ff; font-weight: 600">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #B8FF3D; animation: pulseDot 1.8s ease-in-out infinite"></span>
+          Consulta inteligente de veículos
+        </div>
+        <h1 style="margin: 22px 0 0; font-size: clamp(40px, 8vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance">Viu um carro?<br /><span style="background: linear-gradient(100deg, #A855F7, #B8FF3D); -webkit-background-clip: text; background-clip: text; color: transparent">Aponte.</span></h1>
+        <p style="margin: 24px 0 0; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.5; color: #A1A1AA; max-width: 470px; text-wrap: pretty">Descubra o valor FIPE em segundos usando a câmera do seu celular.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+          <a href="#cta" style="display: inline-flex; align-items: center; gap: 10px; background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 16px; transition: transform .18s ease, box-shadow .18s ease" style-hover="transform: translateY(-2px); box-shadow: 0 0 34px rgba(184,255,61,0.4)">Consultar um carro</a>
+          <a href="#como-funciona" style="display: inline-flex; align-items: center; gap: 10px; color: #F8F8FA; font-weight: 600; font-size: 16px; padding: 16px 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14)" style-hover="border-color: rgba(255,255,255,0.34); color: #F8F8FA">Ver como funciona</a>
+        </div>
+        <div style="display: flex; gap: 30px; margin-top: 44px; font-size: 13px; color: #71717A; font-family: 'JetBrains Mono', monospace; flex-wrap: wrap">
+          <span>PLACA → VEÍCULO → PREÇO</span>
+          <span>~3 SEGUNDOS</span>
+        </div>
+      </div>
+
+      <div></div>
+    </div>
+  </header>
+
+  <section id="como-funciona" style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px); border-top: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1180px; margin: 0 auto">
+      <h2 style="margin: 0; font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; max-width: 620px">Do carro ao preço em poucos segundos.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 22px; margin-top: 56px">
+        <div style="padding: 34px 30px 38px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; font-weight: 500; color: rgba(168,85,247,0.55); letter-spacing: -0.04em">01</div>
+          <div style="margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Aponte</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">Abra a câmera do TAFIPE e mire na placa.</p>
+        </div>
+        <div style="padding: 34px 30px 38px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; font-weight: 500; color: rgba(168,85,247,0.55); letter-spacing: -0.04em">02</div>
+          <div style="margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Capture</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">O TAFIPE identifica a placa automaticamente.</p>
+        </div>
+        <div style="padding: 34px 30px 38px; border-radius: 22px; background: linear-gradient(160deg, rgba(184,255,61,0.09), #141419 55%); border: 1px solid rgba(184,255,61,0.24)">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; font-weight: 500; color: rgba(184,255,61,0.7); letter-spacing: -0.04em">03</div>
+          <div style="margin-top: 20px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em">Descubra</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">Veja o veículo e seu valor de referência.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px); background: #0e0e13; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(40px, 6vw, 70px); align-items: center">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #B8FF3D">CONSULTA DEMONSTRATIVA</div>
+        <h2 style="margin: 18px 0 0; font-size: clamp(29px, 5.2vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">A placa é o único dado que você precisa.</h2>
+        <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: #A1A1AA; text-wrap: pretty">Sem escolher marca, modelo, versão e ano em quatro telas diferentes. O TAFIPE identifica o veículo pela placa e mostra o valor de referência.</p>
+        <div style="margin-top: 34px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #F8F8FA"><span style="width: 22px; height: 22px; border-radius: 50%; background: rgba(184,255,61,0.15); color: #B8FF3D; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span>Reconhecimento automático da placa</div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #F8F8FA"><span style="width: 22px; height: 22px; border-radius: 50%; background: rgba(184,255,61,0.15); color: #B8FF3D; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span>Identificação veicular e matching FIPE</div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 16px; color: #F8F8FA"><span style="width: 22px; height: 22px; border-radius: 50%; background: rgba(184,255,61,0.15); color: #B8FF3D; display: grid; place-items: center; font-size: 13px; font-weight: 700">✓</span>Valor de referência do mês vigente</div>
+        </div>
+      </div>
+      <div ref="{{ demoRef }}" style="padding: clamp(20px, 3vw, 30px); border-radius: 26px; background: #141419; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 80px rgba(0,0,0,0.45)">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #71717A">
+          <span>{{ demoStatus }}</span>
+          <span style="color: #B8FF3D">{{ demoPlate }}</span>
+        </div>
+        <div style="margin-top: 22px; padding: 26px 28px; border-radius: 20px; background: #0B0B0F; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-size: 13px; color: #71717A; font-weight: 600">Encontramos o veículo</div>
+          <div style="margin-top: 8px; font-size: clamp(21px, 3.4vw, 27px); font-weight: 700; letter-spacing: -0.025em">Toyota Corolla XEi 2.0</div>
+          <div style="margin-top: 4px; font-size: 15px; color: #A1A1AA">2023/2023</div>
+          <div style="margin-top: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+            <span style="font-size: 14px; color: #A1A1AA; font-weight: 600">Valor FIPE</span>
+            <span style="font-size: clamp(32px, 5.5vw, 46px); font-weight: 800; color: #B8FF3D; letter-spacing: -0.035em; line-height: 1">{{ demoPrice }}</span>
+          </div>
+        </div>
+        <div style="margin-top: 16px; font-size: 13px; color: #71717A; line-height: 1.5">Valor de referência. O preço real varia conforme região, conservação, acessórios e oferta.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recursos" style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px)">
+    <div style="max-width: 1180px; margin: 0 auto">
+      <h2 style="margin: 0; font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">Menos pesquisa. Mais decisão.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; margin-top: 52px">
+        <div style="padding: 30px 26px 34px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s ease, transform .2s ease" style-hover="border-color: rgba(168,85,247,0.4); transform: translateY(-3px)">
+          <div style="width: 40px; height: 40px; border-radius: 13px; background: rgba(124,58,237,0.16); display: grid; place-items: center; font-size: 18px">⚡</div>
+          <div style="margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Rápido</div>
+          <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #A1A1AA">Consulte um veículo sem ficar procurando marca, modelo e ano.</p>
+        </div>
+        <div style="padding: 30px 26px 34px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s ease, transform .2s ease" style-hover="border-color: rgba(168,85,247,0.4); transform: translateY(-3px)">
+          <div style="width: 40px; height: 40px; border-radius: 13px; background: rgba(124,58,237,0.16); display: grid; place-items: center; font-size: 18px">📸</div>
+          <div style="margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Pela câmera</div>
+          <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #A1A1AA">Aponte para a placa e deixe o TAFIPE fazer o trabalho.</p>
+        </div>
+        <div style="padding: 30px 26px 34px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s ease, transform .2s ease" style-hover="border-color: rgba(168,85,247,0.4); transform: translateY(-3px)">
+          <div style="width: 40px; height: 40px; border-radius: 13px; background: rgba(184,255,61,0.14); display: grid; place-items: center; font-size: 18px">💰</div>
+          <div style="margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Referência FIPE</div>
+          <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #A1A1AA">Veja o preço de referência associado ao veículo identificado.</p>
+        </div>
+        <div style="padding: 30px 26px 34px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s ease, transform .2s ease" style-hover="border-color: rgba(168,85,247,0.4); transform: translateY(-3px)">
+          <div style="width: 40px; height: 40px; border-radius: 13px; background: rgba(184,255,61,0.14); display: grid; place-items: center; font-size: 18px">📈</div>
+          <div style="margin-top: 20px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em">Histórico</div>
+          <p style="margin: 9px 0 0; font-size: 15px; line-height: 1.55; color: #A1A1AA">Acompanhe a evolução do valor de referência mês a mês.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px); background: #0e0e13; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(40px, 6vw, 70px); align-items: center">
+      <div>
+        <h2 style="margin: 0; font-size: clamp(29px, 5.2vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">Está pensando em comprar?</h2>
+        <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: #A1A1AA; text-wrap: pretty">Compare o preço anunciado com a referência FIPE antes de negociar. O TAFIPE mostra a diferença — sem julgar o carro por você.</p>
+        <div style="margin-top: 30px; padding: 18px 20px; border-radius: 16px; background: rgba(124,58,237,0.1); border: 1px solid rgba(168,85,247,0.28); font-size: 15px; line-height: 1.55; color: #d8c8ff">Estar acima da FIPE não significa estar caro: região, conservação, acessórios e demanda mudam o preço real.</div>
+      </div>
+      <div style="padding: clamp(20px, 3vw, 30px); border-radius: 26px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+        <div style="font-size: 19px; font-weight: 700">Toyota Corolla XEi</div>
+        <div style="margin-top: 3px; font-size: 14px; color: #A1A1AA">Anúncio em loja · 2023/2023</div>
+        <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 1px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: #0B0B0F">
+            <span style="font-size: 15px; color: #A1A1AA">Preço anunciado</span>
+            <span style="font-size: 22px; font-weight: 700">R$ 119.900</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: #0B0B0F">
+            <span style="font-size: 15px; color: #A1A1AA">Referência FIPE</span>
+            <span style="font-size: 22px; font-weight: 700; color: #B8FF3D">R$ 108.300</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; background: rgba(251,146,60,0.08)">
+            <span style="font-size: 15px; color: #A1A1AA">Diferença</span>
+            <span style="font-size: 22px; font-weight: 700; color: #FDBA74">+R$ 11.600</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(253,186,116,0.35); font-size: 14px; color: #FDBA74; font-weight: 600">
+          <span style="width: 7px; height: 7px; border-radius: 50%; background: #FDBA74"></span>{{ diffBadge }}
+        </div>
+        <div style="margin-top: 16px; font-size: 15px; color: #F8F8FA; line-height: 1.55">O preço anunciado está R$ 11.600 acima da referência FIPE.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px)">
+    <div style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(40px, 6vw, 70px); align-items: center">
+      <div>
+        <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #A855F7">HISTÓRICO</div>
+        <h2 style="margin: 18px 0 0; font-size: clamp(29px, 5.2vw, 44px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">Veja para onde o preço está indo.</h2>
+        <p style="margin: 20px 0 0; font-size: 18px; line-height: 1.55; color: #A1A1AA; text-wrap: pretty">Cada consulta guarda a evolução do valor de referência, mês a mês, no mesmo lugar.</p>
+      </div>
+      <div style="padding: clamp(20px, 3vw, 30px); border-radius: 26px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-size: 16px; font-weight: 700">Corolla XEi 2.0 · 2023</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #FDBA74">−2,4% em 4 meses</span>
+        </div>
+        <svg viewBox="0 0 520 190" style="width: 100%; height: auto; margin-top: 22px; display: block">
+          <line x1="0" y1="30" x2="520" y2="30" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+          <line x1="0" y1="80" x2="520" y2="80" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+          <line x1="0" y1="130" x2="520" y2="130" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+          <polygon points="40,40 200,63 360,90 500,120 500,170 40,170" fill="rgba(184,255,61,0.09)"></polygon>
+          <polyline points="40,40 200,63 360,90 500,120" fill="none" stroke="#B8FF3D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          <circle cx="40" cy="40" r="5" fill="#0B0B0F" stroke="#B8FF3D" stroke-width="3"></circle>
+          <circle cx="200" cy="63" r="5" fill="#0B0B0F" stroke="#B8FF3D" stroke-width="3"></circle>
+          <circle cx="360" cy="90" r="5" fill="#0B0B0F" stroke="#B8FF3D" stroke-width="3"></circle>
+          <circle cx="500" cy="120" r="6" fill="#B8FF3D"></circle>
+        </svg>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; margin-top: 14px">
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #71717A">MAI/26</div><div style="margin-top: 4px; font-size: 15px; font-weight: 600">R$ 111.000</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #71717A">JUN/26</div><div style="margin-top: 4px; font-size: 15px; font-weight: 600">R$ 110.200</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #71717A">JUL/26</div><div style="margin-top: 4px; font-size: 15px; font-weight: 600">R$ 109.100</div></div>
+          <div><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #71717A">AGO/26</div><div style="margin-top: 4px; font-size: 15px; font-weight: 700; color: #B8FF3D">R$ 108.300</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publico" style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px); background: #0e0e13; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 1180px; margin: 0 auto">
+      <h2 style="margin: 0; font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">Para quem é o TAFIPE.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-top: 52px">
+        <div style="padding: 32px 28px 36px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Compradores</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">Recebeu uma oferta e quer saber se faz sentido antes de fechar negócio.</p>
+        </div>
+        <div style="padding: 32px 28px 36px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Vendedores</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">Precisa definir um preço de anúncio com uma referência clara na mão.</p>
+        </div>
+        <div style="padding: 32px 28px 36px; border-radius: 22px; background: #141419; border: 1px solid rgba(255,255,255,0.08)">
+          <div style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Lojistas</div>
+          <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #A1A1AA">Avalia vários veículos por dia e quer histórico, comparação e relatórios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" style="position: relative; padding: clamp(80px, 11vw, 120px) clamp(16px, 4vw, 28px); overflow: hidden">
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, rgba(124,58,237,0.35), transparent 60%); pointer-events: none"></div>
+    <div style="position: relative; max-width: 780px; margin: 0 auto; text-align: center">
+      <h2 style="margin: 0; font-size: clamp(38px, 7.5vw, 62px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 800">Viu um carro? <span style="color: #B8FF3D">Aponte.</span></h2>
+      <p style="margin: 22px 0 0; font-size: 19px; color: #A1A1AA; line-height: 1.5">Aponta pra placa. A gente descobre.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; margin-top: 38px; flex-wrap: wrap">
+        <a href="#" style="background: #B8FF3D; color: #0B0B0F; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 16px; transition: transform .18s ease, box-shadow .18s ease" style-hover="transform: translateY(-2px); box-shadow: 0 0 38px rgba(184,255,61,0.45)">Baixar o app</a>
+        <a href="#recursos" style="color: #F8F8FA; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.16)" style-hover="border-color: rgba(255,255,255,0.36); color: #F8F8FA">Ver recursos</a>
+      </div>
+      <div style="margin-top: 24px; font-size: 14px; color: #71717A">Gratuito para começar. Consultas ilimitadas no PRO.</div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding: clamp(64px, 9vw, 100px) clamp(16px, 4vw, 28px); border-top: 1px solid rgba(255,255,255,0.08)">
+    <div style="max-width: 860px; margin: 0 auto">
+      <h2 style="margin: 0 0 44px; font-size: clamp(30px, 5.4vw, 46px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800">Perguntas frequentes</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ faqs }}" as="item" hint-placeholder-count="5">
+          <div onClick="{{ item.toggle }}" style="padding: 24px 26px; border-radius: 18px; background: #141419; border: 1px solid rgba(255,255,255,0.08); cursor: pointer" style-hover="border-color: rgba(255,255,255,0.18)">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 20px">
+              <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em">{{ item.q }}</span>
+              <span style="font-size: 22px; color: #B8FF3D; line-height: 1; flex-shrink: 0">{{ item.sign }}</span>
+            </div>
+            <sc-if value="{{ item.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #A1A1AA; text-wrap: pretty">{{ item.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <footer style="padding: clamp(40px, 6vw, 56px) clamp(16px, 4vw, 28px); border-top: 1px solid rgba(255,255,255,0.08); background: #0e0e13">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 26px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(135deg, #7C3AED, #A855F7); display: grid; place-items: center">
+          <div style="width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0B0B0F; background: #B8FF3D"></div>
+        </div>
+        <span style="font-size: 17px; font-weight: 800; letter-spacing: -0.02em">TAFIPE</span>
+      </div>
+      <div style="display: flex; gap: 26px; font-size: 14px; color: #A1A1AA">
+        <a href="#como-funciona" style="color: #A1A1AA" style-hover="color: #F8F8FA">Como funciona</a>
+        <a href="#recursos" style="color: #A1A1AA" style-hover="color: #F8F8FA">Recursos</a>
+        <a href="#publico" style="color: #A1A1AA" style-hover="color: #F8F8FA">Para quem é</a>
+        <a href="#faq" style="color: #A1A1AA" style-hover="color: #F8F8FA">FAQ</a>
+      </div>
+      <div style="font-size: 13px; color: #52525B; max-width: 420px; line-height: 1.5">TAFIPE não é vinculado à Fundação Instituto de Pesquisas Econômicas. Valores exibidos são de referência.</div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;priceCountUp&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Demo&quot;},&quot;diffTone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;neutro&quot;,&quot;alerta&quot;],&quot;default&quot;:&quot;alerta&quot;,&quot;tsType&quot;:&quot;'neutro' | 'alerta'&quot;,&quot;section&quot;:&quot;Compra inteligente&quot;}}">
+class Component extends DCLogic {
+  state = { openFaq: 0, price: 0, plate: '—', status: 'AGUARDANDO', started: false };
+
+  componentDidMount() {
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting && !this.state.started) this.runDemo(); });
+    }, { threshold: 0.4 });
+    if (this.demoEl) this.io.observe(this.demoEl);
+  }
+
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.timers && this.timers.forEach(clearTimeout);
+  }
+
+  runDemo() {
+    const target = 142800;
+    this.setState({ started: true, status: 'SCANNING…' });
+    this.timers = [
+      setTimeout(() => this.setState({ status: 'PLACA IDENTIFICADA', plate: 'RJX7B42' }), 900),
+      setTimeout(() => {
+        this.setState({ status: 'VEÍCULO ENCONTRADO' });
+        if (this.props.priceCountUp === false) { this.setState({ price: target }); return; }
+        const t0 = performance.now();
+        const tick = (t) => {
+          const p = Math.min(1, (t - t0) / 1300);
+          const eased = 1 - Math.pow(1 - p, 3);
+          this.setState({ price: Math.round(target * eased) });
+          if (p < 1) this.raf = requestAnimationFrame(tick);
+        };
+        this.raf = requestAnimationFrame(tick);
+      }, 1700),
+    ];
+  }
+
+  renderVals() {
+    const faqData = [
+      ['Como o TAFIPE descobre o carro pela placa?', 'A câmera reconhece os caracteres da placa e o app consulta a identificação veicular: marca, modelo e ano. Só depois disso ele faz o matching com o modelo correspondente na tabela de referência.'],
+      ['O valor mostrado é o preço final do carro?', 'Não. É um valor de referência. O preço real varia conforme região, conservação, acessórios, quilometragem e oferta/demanda.'],
+      ['Preciso digitar algo?', 'Não é necessário. Aponte a câmera para a placa. Se preferir, também é possível digitar a placa manualmente.'],
+      ['Quantas consultas posso fazer de graça?', 'O plano gratuito inclui um número mensal de consultas pela câmera com valor de referência e informações básicas do veículo.'],
+      ['O que muda no TAFIPE PRO?', 'Consultas ilimitadas, histórico de valores, comparação entre veículos, favoritos, alerta de alteração de preço e comparação entre preço anunciado e referência.'],
+    ];
+    const faqs = faqData.map(([q, a], i) => ({
+      q, a,
+      open: this.state.openFaq === i,
+      sign: this.state.openFaq === i ? '−' : '+',
+      toggle: () => this.setState((s) => ({ openFaq: s.openFaq === i ? -1 : i })),
+    }));
+    const fmt = (n) => 'R$ ' + n.toLocaleString('pt-BR');
+    return {
+      faqs,
+      demoRef: (el) => { this.demoEl = el; },
+      demoStatus: this.state.status,
+      demoPlate: this.state.plate,
+      demoPrice: fmt(this.state.price),
+      diffBadge: this.props.diffTone === 'alerta' ? 'Acima da referência FIPE' : 'Diferença em relação à FIPE',
+    };
+  }
+}
+</script>
+</body>
+</html>
