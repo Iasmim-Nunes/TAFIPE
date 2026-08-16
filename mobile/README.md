@@ -5,9 +5,17 @@ por OCR on-device, deixa você confirmar marca/modelo/ano e mostra o valor de
 referência na tabela FIPE — o mesmo produto demonstrado em [`index.html`](../index.html),
 agora como app de verdade em vez de uma landing page.
 
+## Compatível com o Expo Go
+
+O projeto está fixado na **Expo SDK 54** de propósito, não na mais recente — é a versão que o
+app Expo Go das lojas (App Store / Play Store) suporta no momento. Rodar `npx expo install --fix`
+ou atualizar o pacote `expo` sem checar isso pode voltar o projeto pra uma SDK mais nova que o
+Expo Go da loja ainda não suporta, quebrando o "escanear QR code e abrir" para quem não tem um
+dev client próprio.
+
 ## Stack
 
-- [Expo](https://expo.dev) SDK 57 + [expo-router](https://docs.expo.dev/router/introduction/) (navegação por arquivos, em `app/`)
+- [Expo](https://expo.dev) SDK 54 + [expo-router](https://docs.expo.dev/router/introduction/) (navegação por arquivos, em `app/`)
 - `expo-camera` (`CameraView`) para captura da placa
 - `@react-native-ml-kit/text-recognition` (Google ML Kit) para o OCR on-device
 - API pública e gratuita da FIPE: [`parallelum.com.br/fipe`](https://parallelum.com.br/fipe/)
